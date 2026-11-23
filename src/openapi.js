@@ -692,7 +692,7 @@ function createSpec(baseUrl = 'http://localhost:3500') {
         description: "Reads Sales Invoice Header with its item lines (Sales Invoice Line, Type 2). Results are portioned by posting day: with no date filter only today's invoices are returned. Sync one day at a time, or use postingDateFrom/postingDateTo for up to 31 days, and follow nextPage until it is null. invoiceNo and externalDocumentNo lookups search all dates unless a date filter is supplied. Paging counts invoices, not lines.",
         parameters: [
           { name: 'company', in: 'query', schema: { type: 'string', enum: ['CM', 'FCL', 'FLM', 'RMK'], default: 'FCL' } },
-          { name: 'postingDate', in: 'query', schema: { type: 'string', default: 'today' }, example: 'today', description: 'Posting day: today or YYYY-MM-DD. Defaults to today. Mutually exclusive with postingDateFrom/postingDateTo.' },
+          { name: 'postingDate', in: 'query', schema: { type: 'string' }, description: 'Posting day: today or YYYY-MM-DD. Leave empty to search all dates when looking up by document number or externalDocumentNo; otherwise today is used. Mutually exclusive with postingDateFrom/postingDateTo.' },
           { name: 'postingDateFrom', in: 'query', schema: { type: 'string', format: 'date' }, description: 'Range start, YYYY-MM-DD or today. Requires postingDateTo; the range may cover at most 31 days.' },
           { name: 'postingDateTo', in: 'query', schema: { type: 'string', format: 'date' }, description: 'Range end, YYYY-MM-DD or today. Requires postingDateFrom.' },
           { name: 'invoiceNo', in: 'query', schema: { type: 'string' }, description: 'Posted invoice numbers as repeated values, comma-separated values, or JSON array. invoiceNos is an alias.' },
