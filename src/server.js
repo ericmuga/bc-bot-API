@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
@@ -36,6 +37,17 @@ app.get('/openapi.json', (req, res) => {
 
 app.get('/openapi.yaml', (req, res) => {
   res.type('text/yaml').send(asYaml(getBaseUrl(req)));
+});
+
+// The Postman collection is public like the docs: it holds no secrets (apiKey is a placeholder),
+// so testers can download it from a plain link. Old /api paths keep working without a key.
+const POSTMAN_COLLECTION_FILENAME = 'FCL BOT Integration API.postman_collection.json';
+app.get(['/postman-collection', '/api/postman-collection', '/api/test/postman-collection', '/test/postman-collection'], (req, res, next) => {
+  res.download(path.join(__dirname, '..', POSTMAN_COLLECTION_FILENAME), POSTMAN_COLLECTION_FILENAME, (err) => {
+    if (err) {
+      next(err);
+    }
+  });
 });
 
 app.use('/docs', swaggerUi.serve, (req, res, next) => {

@@ -1,5 +1,4 @@
 const express = require('express');
-const path = require('path');
 const { sql, getPool, getTables, getAllCompanyTables, getCompanyConfig, resolveTable, bracket, runInTestMode, isTestMode } = require('./db');
 const config = require('./config');
 const bcApi = require('./bcApi');
@@ -52,9 +51,6 @@ function requireTestTarget(provider, companyCode) {
   }
   return target;
 }
-
-const POSTMAN_COLLECTION_FILENAME = 'FCL BOT Integration API.postman_collection.json';
-const postmanCollectionPath = path.join(__dirname, '..', POSTMAN_COLLECTION_FILENAME);
 
 function asyncHandler(handler) {
   return (req, res, next) => {
@@ -1621,13 +1617,6 @@ router.get('/health', asyncHandler(async (req, res) => {
   });
 }));
 
-router.get('/postman-collection', (req, res, next) => {
-  res.download(postmanCollectionPath, POSTMAN_COLLECTION_FILENAME, (err) => {
-    if (err) {
-      next(err);
-    }
-  });
-});
 
 router.get('/status', asyncHandler(async (req, res) => {
   const startedAt = Date.now();

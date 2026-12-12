@@ -141,6 +141,22 @@
     {
       "key": "postingDateTo",
       "value": "2026-06-30"
+    },
+    {
+      "key": "tillNumber",
+      "value": "9051007"
+    },
+    {
+      "key": "businessShortCode",
+      "value": "7062234"
+    },
+    {
+      "key": "mpesaPhone",
+      "value": "0712345678"
+    },
+    {
+      "key": "checkoutRequestId",
+      "value": ""
     }
   ],
   "item": [
@@ -189,16 +205,18 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/postman-collection",
+              "raw": "{{baseUrl}}/postman-collection",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "api",
                 "postman-collection"
               ]
             },
-            "description": "Downloads the current Postman collection JSON for this API."
+            "description": "Downloads this Postman collection. No API key is needed; open {{baseUrl}}/postman-collection in a browser and import the file into Postman.",
+            "auth": {
+              "type": "noauth"
+            }
           },
           "response": []
         }
@@ -2015,6 +2033,166 @@
             }
           ],
           "response": []
+        },
+        {
+          "name": "Create Sales Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sales-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sales-orders"
+              ]
+            },
+            "description": "Stages a order into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"{{externalDocumentNo}}\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"customerSpecification\": \"No onions\",\n  \"pdaOrder\": false,\n  \"externalOrderUrl\": \"https://bot.example.com/orders/{{externalDocumentNo}}\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 12,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"productSpecification\": \"Vacuum packed\"\n    },\n    {\n      \"lineNo\": 20000,\n      \"itemNo\": \"{{itemNo2}}\",\n      \"quantity\": 5,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"productSpecification\": \"Tray packed\"\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create Sales Order returns 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Sales Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sales-invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sales-invoices"
+              ]
+            },
+            "description": "Stages a invoice into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-INV-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"location\": \"3535\",\n  \"totalHeaderAmount\": 1972,\n  \"totalHeaderQty\": 17,\n  \"billTo\": \"{{customerNo}}\",\n  \"cuInvoiceNo\": \"CU-100045\",\n  \"cuNo\": \"ETR-01\",\n  \"signingTime\": \"2026-06-22T10:15:00\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 12,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 1392,\n      \"location\": \"3535\"\n    },\n    {\n      \"lineNo\": 20000,\n      \"itemNo\": \"{{itemNo2}}\",\n      \"quantity\": 5,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 580,\n      \"location\": \"3535\"\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create Sales Invoice returns 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Sales Return Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sales-returns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sales-returns"
+              ]
+            },
+            "description": "Stages a return order into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-RET-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"returnReasonCode\": \"DAMAGED\",\n  \"originalOrderNo\": \"{{externalDocumentNo}}\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 2,\n      \"unitOfMeasure\": \"{{uom}}\"\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create Sales Return Order returns 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Sales Credit Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sales-credit-notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sales-credit-notes"
+              ]
+            },
+            "description": "Stages a credit note into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-CN-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"location\": \"3535\",\n  \"taxAppliedDocumentNo\": \"CU-INV-100045\",\n  \"returnReasonCode\": \"DAMAGED\",\n  \"totalHeaderAmount\": 232,\n  \"totalHeaderQty\": 2,\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 2,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 232,\n      \"location\": \"3535\"\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Create Sales Credit Note returns 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2112,8 +2290,423 @@
       "response": []
     },
     {
-      "name": "Test-only writes (reads unchanged)",
-      "description": "All writes go only to test. Company flags and authentication are unchanged.",
+      "name": "Inventory Posting Groups",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory-posting-groups?company={{company}}&limit=100&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "inventory-posting-groups"
+          ],
+          "query": [
+            {
+              "key": "company",
+              "value": "{{company}}"
+            },
+            {
+              "key": "limit",
+              "value": "100"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "code",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "search",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Production Categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/production-categories?company={{company}}&limit=100&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "production-categories"
+          ],
+          "query": [
+            {
+              "key": "company",
+              "value": "{{company}}"
+            },
+            {
+              "key": "limit",
+              "value": "100"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "code",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "parentCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "search",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Posted Sales Documents",
+      "description": "Posted sales invoices and credit memos with item lines. Lookups by document number or externalDocumentNo search all dates; leave postingDate empty for those.",
+      "item": [
+        {
+          "name": "List Posted Invoices - Today",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices?company={{company}}&limit=100&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "company",
+                  "value": "{{company}}"
+                },
+                {
+                  "key": "postingDate",
+                  "value": "today",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Posted sales invoices with item lines. With no date or document filter only today's invoices are returned; follow nextPage until it is null."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('List Posted Invoices - Today returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Posted Invoice by External Document No",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices?company={{company}}&externalDocumentNo={{externalDocumentNo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "company",
+                  "value": "{{company}}"
+                },
+                {
+                  "key": "externalDocumentNo",
+                  "value": "{{externalDocumentNo}}"
+                }
+              ]
+            },
+            "description": "Finds the posted invoice for a BOT external document number across all posting dates."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get Posted Invoice by External Document No returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Posted Invoices - Date Range",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices?company={{company}}&postingDateFrom={{postingDateFrom}}&postingDateTo={{postingDateTo}}&limit=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "company",
+                  "value": "{{company}}"
+                },
+                {
+                  "key": "postingDateFrom",
+                  "value": "{{postingDateFrom}}"
+                },
+                {
+                  "key": "postingDateTo",
+                  "value": "{{postingDateTo}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Posted invoices for a range of at most 31 days."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('List Posted Invoices - Date Range returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Posted Sales Credit Memos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sales-credit-memos?company={{company}}&limit=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sales-credit-memos"
+              ],
+              "query": [
+                {
+                  "key": "company",
+                  "value": "{{company}}"
+                },
+                {
+                  "key": "externalDocumentNo",
+                  "value": "{{externalDocumentNo}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appliesToDocNo",
+                  "value": "{{invoiceNo}}",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Posted sales credit memos with item lines. Today's by default; enable externalDocumentNo or appliesToDocNo to search all dates."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('List Posted Sales Credit Memos returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-Pesa",
+      "description": "M-Pesa requests are relayed through the FCL Orders portal. STK push charges a real phone and is not available on /api/test paths.",
+      "item": [
+        {
+          "name": "Send STK Push",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mpesa/stk-push",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mpesa",
+                "stk-push"
+              ]
+            },
+            "description": "Sends an STK push prompt to the customer phone. tillNumber is the till (Buy Goods) or paybill receiving the payment. Save checkoutRequestId from the response and poll the status request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{mpesaPhone}}\",\n  \"amount\": 1,\n  \"tillNumber\": \"{{tillNumber}}\",\n  \"storeName\": \"FCL SHOP 021\",\n  \"storeNumber\": \"021\",\n  \"orderId\": \"{{externalDocumentNo}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Send STK Push returns 202', function () {",
+                  "  pm.response.to.have.status(202);",
+                  "});",
+                  "const checkoutRequestId = pm.response.json().checkoutRequestId;",
+                  "if (checkoutRequestId) pm.collectionVariables.set('checkoutRequestId', checkoutRequestId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get STK Push Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mpesa/stk-push/{{checkoutRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mpesa",
+                "stk-push",
+                "{{checkoutRequestId}}"
+              ]
+            },
+            "description": "Poll every 2-3 seconds until status is paid or failed; it is pending while the customer has not responded."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Get STK Push Status returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fetch M-Pesa Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mpesa/payments?businessShortCode={{businessShortCode}}&amount=1500",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mpesa",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "businessShortCode",
+                  "value": "{{businessShortCode}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "1500"
+                },
+                {
+                  "key": "date",
+                  "value": "today",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "C2B payments for an exact amount. businessShortCode is the till's M-Pesa store number (e.g. 7062234), not the till number used on STK push. date defaults to today (Nairobi)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Fetch M-Pesa Payments returns 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test-only (reads and writes on the test server)",
+      "description": "Same requests on /api/test. Every read and write uses the test destination (SQL_WRITE_TEST_*), with no live writes or mirroring. Exceptions: item attributes come from the shared attributes server, M-Pesa payment lookups read the FCL Orders portal, and STK push is not available.",
       "item": [
         {
           "name": "Docs",
@@ -2160,17 +2753,18 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/api/test/postman-collection",
+                  "raw": "{{baseUrl}}/postman-collection",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "api",
-                    "test",
                     "postman-collection"
                   ]
                 },
-                "description": "Downloads the current Postman collection JSON for this API."
+                "description": "Downloads this Postman collection. No API key is needed; open {{baseUrl}}/postman-collection in a browser and import the file into Postman.",
+                "auth": {
+                  "type": "noauth"
+                }
               },
               "response": []
             }
@@ -4028,6 +4622,170 @@
                 }
               ],
               "response": []
+            },
+            {
+              "name": "Create Sales Order",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/sales-orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "sales-orders"
+                  ]
+                },
+                "description": "Stages a order into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"{{externalDocumentNo}}\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"customerSpecification\": \"No onions\",\n  \"pdaOrder\": false,\n  \"externalOrderUrl\": \"https://bot.example.com/orders/{{externalDocumentNo}}\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 12,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"productSpecification\": \"Vacuum packed\"\n    },\n    {\n      \"lineNo\": 20000,\n      \"itemNo\": \"{{itemNo2}}\",\n      \"quantity\": 5,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"productSpecification\": \"Tray packed\"\n    }\n  ]\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Create Sales Order returns 201', function () {",
+                      "  pm.response.to.have.status(201);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Sales Invoice",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/sales-invoices",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "sales-invoices"
+                  ]
+                },
+                "description": "Stages a invoice into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-INV-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"location\": \"3535\",\n  \"totalHeaderAmount\": 1972,\n  \"totalHeaderQty\": 17,\n  \"billTo\": \"{{customerNo}}\",\n  \"cuInvoiceNo\": \"CU-100045\",\n  \"cuNo\": \"ETR-01\",\n  \"signingTime\": \"2026-06-22T10:15:00\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 12,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 1392,\n      \"location\": \"3535\"\n    },\n    {\n      \"lineNo\": 20000,\n      \"itemNo\": \"{{itemNo2}}\",\n      \"quantity\": 5,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 580,\n      \"location\": \"3535\"\n    }\n  ]\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Create Sales Invoice returns 201', function () {",
+                      "  pm.response.to.have.status(201);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Sales Return Order",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/sales-returns",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "sales-returns"
+                  ]
+                },
+                "description": "Stages a return order into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-RET-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"returnReasonCode\": \"DAMAGED\",\n  \"originalOrderNo\": \"{{externalDocumentNo}}\",\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 2,\n      \"unitOfMeasure\": \"{{uom}}\"\n    }\n  ]\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Create Sales Return Order returns 201', function () {",
+                      "  pm.response.to.have.status(201);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Sales Credit Note",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/sales-credit-notes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "sales-credit-notes"
+                  ]
+                },
+                "description": "Stages a credit note into BC Imported Orders. Same body as POST /api/imported-orders without documentType (it is implied by the route). Also accepts a raw array or { \"orders\": [...] } for batches.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company\": \"{{company}}\",\n  \"externalDocumentNo\": \"BOT-CN-100045\",\n  \"sellToCustomerNo\": \"{{customerNo}}\",\n  \"shipmentDate\": \"2026-06-22\",\n  \"salespersonCode\": \"{{salespersonCode}}\",\n  \"shipToCode\": \"{{shipToCode}}\",\n  \"shipToName\": \"{{shipToName}}\",\n  \"location\": \"3535\",\n  \"taxAppliedDocumentNo\": \"CU-INV-100045\",\n  \"returnReasonCode\": \"DAMAGED\",\n  \"totalHeaderAmount\": 232,\n  \"totalHeaderQty\": 2,\n  \"lines\": [\n    {\n      \"lineNo\": 10000,\n      \"itemNo\": \"{{itemNo}}\",\n      \"quantity\": 2,\n      \"unitOfMeasure\": \"{{uom}}\",\n      \"unitPrice\": 116,\n      \"lineAmount\": 232,\n      \"location\": \"3535\"\n    }\n  ]\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Create Sales Credit Note returns 201', function () {",
+                      "  pm.response.to.have.status(201);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -4215,97 +4973,297 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Posted Sales Documents",
+          "description": "Posted sales invoices and credit memos with item lines. Lookups by document number or externalDocumentNo search all dates; leave postingDate empty for those.",
+          "item": [
+            {
+              "name": "List Posted Invoices - Today",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/invoices?company={{company}}&limit=100&page=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "company",
+                      "value": "{{company}}"
+                    },
+                    {
+                      "key": "postingDate",
+                      "value": "today",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "Posted sales invoices with item lines. With no date or document filter only today's invoices are returned; follow nextPage until it is null."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('List Posted Invoices - Today returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Posted Invoice by External Document No",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/invoices?company={{company}}&externalDocumentNo={{externalDocumentNo}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "company",
+                      "value": "{{company}}"
+                    },
+                    {
+                      "key": "externalDocumentNo",
+                      "value": "{{externalDocumentNo}}"
+                    }
+                  ]
+                },
+                "description": "Finds the posted invoice for a BOT external document number across all posting dates."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Get Posted Invoice by External Document No returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List Posted Invoices - Date Range",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/invoices?company={{company}}&postingDateFrom={{postingDateFrom}}&postingDateTo={{postingDateTo}}&limit=100",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "company",
+                      "value": "{{company}}"
+                    },
+                    {
+                      "key": "postingDateFrom",
+                      "value": "{{postingDateFrom}}"
+                    },
+                    {
+                      "key": "postingDateTo",
+                      "value": "{{postingDateTo}}"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100"
+                    }
+                  ]
+                },
+                "description": "Posted invoices for a range of at most 31 days."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('List Posted Invoices - Date Range returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List Posted Sales Credit Memos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/sales-credit-memos?company={{company}}&limit=100",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "sales-credit-memos"
+                  ],
+                  "query": [
+                    {
+                      "key": "company",
+                      "value": "{{company}}"
+                    },
+                    {
+                      "key": "externalDocumentNo",
+                      "value": "{{externalDocumentNo}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "appliesToDocNo",
+                      "value": "{{invoiceNo}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100"
+                    }
+                  ]
+                },
+                "description": "Posted sales credit memos with item lines. Today's by default; enable externalDocumentNo or appliesToDocNo to search all dates."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('List Posted Sales Credit Memos returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "M-Pesa",
+          "description": "STK push is not available on test paths. Payment lookups still read the FCL Orders portal.",
+          "item": [
+            {
+              "name": "Get STK Push Status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/mpesa/stk-push/{{checkoutRequestId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "mpesa",
+                    "stk-push",
+                    "{{checkoutRequestId}}"
+                  ]
+                },
+                "description": "Poll every 2-3 seconds until status is paid or failed; it is pending while the customer has not responded."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Get STK Push Status returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Fetch M-Pesa Payments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/test/mpesa/payments?businessShortCode={{businessShortCode}}&amount=1500",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "test",
+                    "mpesa",
+                    "payments"
+                  ],
+                  "query": [
+                    {
+                      "key": "businessShortCode",
+                      "value": "{{businessShortCode}}"
+                    },
+                    {
+                      "key": "amount",
+                      "value": "1500"
+                    },
+                    {
+                      "key": "date",
+                      "value": "today",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "C2B payments for an exact amount. businessShortCode is the till's M-Pesa store number (e.g. 7062234), not the till number used on STK push. date defaults to today (Nairobi)."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Fetch M-Pesa Payments returns 200', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
-    },
-    {
-      "name": "Inventory Posting Groups",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/inventory-posting-groups?company={{company}}&limit=100&page=1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "inventory-posting-groups"
-          ],
-          "query": [
-            {
-              "key": "company",
-              "value": "{{company}}"
-            },
-            {
-              "key": "limit",
-              "value": "100"
-            },
-            {
-              "key": "page",
-              "value": "1"
-            },
-            {
-              "key": "code",
-              "value": "",
-              "disabled": true
-            },
-            {
-              "key": "search",
-              "value": "",
-              "disabled": true
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Production Categories",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/production-categories?company={{company}}&limit=100&page=1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "production-categories"
-          ],
-          "query": [
-            {
-              "key": "company",
-              "value": "{{company}}"
-            },
-            {
-              "key": "limit",
-              "value": "100"
-            },
-            {
-              "key": "page",
-              "value": "1"
-            },
-            {
-              "key": "code",
-              "value": "",
-              "disabled": true
-            },
-            {
-              "key": "parentCode",
-              "value": "",
-              "disabled": true
-            },
-            {
-              "key": "search",
-              "value": "",
-              "disabled": true
-            }
-          ]
-        }
-      },
-      "response": []
     }
   ]
 }

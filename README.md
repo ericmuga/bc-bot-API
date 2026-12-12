@@ -35,6 +35,14 @@ OpenAPI JSON:
 http://localhost:3500/openapi.json
 ```
 
+Postman collection (every endpoint, plus the `/api/test` copies; no API key needed to download):
+
+```text
+https://nav.farmerschoice.co.ke:8092/postman-collection
+```
+
+In Postman choose **Import**, select the downloaded file, then set the `apiKey` collection variable to your BOT API key. `baseUrl` already points at the live API. The file is `FCL BOT Integration API.postman_collection.json` in the repo root; add a request there whenever a new endpoint is added.
+
 ## Security
 
 All `/api/*` endpoints require:

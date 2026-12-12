@@ -6,7 +6,7 @@ function createSpec(baseUrl = 'http://localhost:3500') {
   info: {
     title: 'FCL BOT Integration API',
     version: '1.0.0',
-    description: 'Staging API for BOT integrations. Orders are written to Business Central Imported Orders; invoices are written to Imported SalesAL; return orders are written to Imported Return Orders; credit notes are written to Imported Credit Notes AL; master data endpoints are read-only.'
+    description: `Staging API for BOT integrations. Orders are written to Business Central Imported Orders; invoices are written to Imported SalesAL; return orders are written to Imported Return Orders; credit notes are written to Imported Credit Notes AL; master data endpoints are read-only.\n\n**[Download the Postman collection](${String(baseUrl).replace(/\/+$/, '')}/postman-collection)** (no API key needed), import it into Postman, then set the \`apiKey\` collection variable.`
   },
   servers: [
     { url: baseUrl, description: 'Current server' }
@@ -391,10 +391,11 @@ function createSpec(baseUrl = 'http://localhost:3500') {
         }
       }
     },
-    '/api/postman-collection': {
+    '/postman-collection': {
       get: {
         summary: 'Download Postman collection',
-        description: 'Downloads the current Postman collection JSON for this API.',
+        description: 'Downloads the Postman collection JSON for every endpoint, including the /api/test requests. No API key is needed, so the link can be opened in a browser. Import the file into Postman and set the apiKey collection variable. /api/postman-collection is kept as an alias.',
+        security: [],
         responses: {
           200: {
             description: 'Postman collection JSON file',
