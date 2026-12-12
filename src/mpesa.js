@@ -34,7 +34,7 @@ function todayInNairobi() {
 }
 
 // The portal serves only its leaf certificate, so Node cannot build the chain on its own.
-// Trust Node's bundled roots plus the configured intermediate(s), e.g. certs/RapidSSLTLSRSACAG1.pem.
+// Trust Node's bundled roots plus the configured intermediate(s), e.g. certs/RapidSSLG5TLSRSA4096SHA3842022CA1.pem.
 let httpsAgent;
 function portalHttpsAgent() {
   if (!httpsAgent) {

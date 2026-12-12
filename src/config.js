@@ -214,7 +214,7 @@ const config = {
     baseUrl: (process.env.FCL_ORDERS_BASE_URL || 'https://nav.farmerschoice.co.ke').replace(/\/+$/, ''),
     timeoutMs: intFromEnv(process.env.FCL_ORDERS_TIMEOUT_MS, 30000),
     // Extra CA certificates (comma/semicolon separated, relative to the project root) for portal TLS.
-    caFiles: (process.env.FCL_ORDERS_CA_FILE || 'certs/RapidSSLTLSRSACAG1.pem')
+    caFiles: (process.env.FCL_ORDERS_CA_FILE || 'certs/RapidSSLG5TLSRSA4096SHA3842022CA1.pem,certs/RapidSSLTLSRSACAG1.pem')
       .split(/[;,]/)
       .map((file) => file.trim())
       .filter(Boolean)
