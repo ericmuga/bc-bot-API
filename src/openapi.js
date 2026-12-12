@@ -1456,9 +1456,9 @@ function createSpec(baseUrl = 'http://localhost:3500') {
       get: {
         summary: 'Fetch M-Pesa payments',
         operationId: 'mpesaPayments',
-        description: 'Lists M-Pesa C2B payments received on a till/paybill for an exact amount, from the FCL Orders mpesa_transactions log. Defaults to the current day (Africa/Nairobi).',
+        description: 'Lists M-Pesa C2B payments received under a till\'s M-Pesa store number for an exact amount, from the FCL Orders mpesa_transactions log. Defaults to the current day (Africa/Nairobi).',
         parameters: [
-          { name: 'businessShortCode', in: 'query', required: true, schema: { type: 'string' }, description: 'Till or paybill short code that received the payment.', example: '9051007' },
+          { name: 'businessShortCode', in: 'query', required: true, schema: { type: 'string' }, description: 'M-Pesa store number of the till that received the payment, as M-Pesa reports it on C2B transactions. This is not the till number used as tillNumber on STK push, and not the STK push storeNumber field.', example: '7062234' },
           { name: 'amount', in: 'query', required: true, schema: { type: 'number' }, description: 'Exact transaction amount.', example: 1500 },
           // Spec is rebuilt per docs request, so Swagger prefills the current Nairobi date.
           { name: 'date', in: 'query', schema: { type: 'string', format: 'date', default: new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10) }, description: 'Day received, YYYY-MM-DD or today. Defaults to today.' }

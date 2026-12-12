@@ -210,10 +210,10 @@ Poll `GET /api/mpesa/stk-push/{checkoutRequestId}` every 2–3 seconds until `st
 ### Payments
 
 ```http
-GET /api/mpesa/payments?businessShortCode=9051007&amount=1500&date=2026-10-30
+GET /api/mpesa/payments?businessShortCode=7062234&amount=1500&date=2026-10-30
 ```
 
-Returns C2B payments received on that till/paybill for the exact amount. `date` is optional (`YYYY-MM-DD` or `today`) and defaults to the current day in Nairobi.
+Returns C2B payments received for the exact amount. `businessShortCode` is the till's M-Pesa store number (for example `7062234`), as M-Pesa reports it on C2B transactions. It is not the till number sent as `tillNumber` on STK push. `date` is optional (`YYYY-MM-DD` or `today`) and defaults to the current day in Nairobi.
 
 The portal serves only its leaf certificate, without the RapidSSL intermediate, which Node cannot verify (`UNABLE_TO_VERIFY_LEAF_SIGNATURE`). The intermediates ship in `certs/` and are trusted for portal requests only, alongside Node's built-in roots (`FCL_ORDERS_CA_FILE`, comma-separated for several files). The portal certificate renewed on 14 Nov 2026 is issued by `certs/RapidSSLG5TLSRSA4096SHA3842022CA1.pem` (RapidSSL G5 TLS RSA4096 SHA384 2022 CA1, valid to June 2032); `certs/RapidSSLTLSRSACAG1.pem` covers the previous certificate. When the portal certificate is renewed under a different intermediate, download the one named in its "CA Issuers" URL, convert it to PEM, and add it to `certs/` and `FCL_ORDERS_CA_FILE`. Serving the full chain on the portal removes the need for these files.
 
